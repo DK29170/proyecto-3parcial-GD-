@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Gato Rosa</title>
+<style>
+    body {
+        background-color: #ffc0cb;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial;
+    }
+
+    .contenedor {
+        text-align: center;
+    }
+
+    h1 {
+        color: #c71585;
+    }
+
+    .tablero {
+        display: grid;
+        grid-template-columns: repeat(3, 100px);
+        grid-gap: 5px;
+        margin-top: 20px;
+    }
+
+    .celda {
+        width: 100px;
+        height: 100px;
+        background-color: #ff69b4;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 40px;
+        color: white;
+        cursor: pointer;
+    }
+
+    .celda:hover {
+        background-color: #ff1493;
+    }
+
+    #mensaje {
+        margin-top: 15px;
+        color: #8b004f;
+        font-size: 18px;
+    }
+
+    button {
+        margin-top: 10px;
+        padding: 10px;
+        background-color: #ff1493;
+        color: white;
+        border: none;
+        cursor: pointer;
+    }
+
+    button:hover {
+        background-color: #c71585;
+    }
+</style>
+</head>
+<body>
+
+<div class="contenedor">
+    <h1>Gato Rosa 💗</h1>
+    <div class="tablero" id="tablero"></div>
+    <div id="mensaje"></div>
+    <button onclick="reiniciar()">Reiniciar</button>
+</div>
+
+<script>
+let turno = "X";
+let tablero = ["", "", "", "", "", "", "", "", ""];
+let juegoActivo = true;
+
+const tableroHTML = document.getElementById("tablero");
+const mensaje = document.getElementById("mensaje");
+
+function crearTablero() {
+    tableroHTML.innerHTML = "";
+    tablero.forEach((valor, index) => {
+        const celda = document.createElement("div");
+        celda.classList.add("celda");
+        celda.innerText = valor;
+        celda.addEventListener("click", () => jugar(index));
+        tableroHTML.appendChild(celda);
+    });
+}
+
+function jugar(index) {
+    if (tablero[index] !== "" || !juegoActivo) return;
+
+    tablero[index] = turno;
+    verificarGanador();
+    turno = turno === "X" ? "O" : "X";
+    crearTablero();
+}
+
+function verificarGanador() {
+    const combinaciones = [
+        [0,1,2],[3,4,5],[6,7,8],
+        [0,3,6],[1,4,7],[2,5,8],
+        [0,4,8],[2,4,6]
+    ];
+
+    for (let combo of combinaciones) {
+        const [a, b, c] = combo;
+        if (tablero[a] && tablero[a] === tablero[b] && tablero[a] === tablero[c]) {
+            mensaje.innerText = "Ganó " + tablero[a] + " 🎉";
+            juegoActivo = false;
+            return;
+        }
+    }
+
+    if (!tablero.includes("")) {
+        mensaje.innerText = "Empate 😮";
+        juegoActivo = false;
+    }
+}
+
+function reiniciar() {
+    tablero = ["", "", "", "", "", "", "", "", ""];
+    turno = "X";
+    juegoActivo = true;
+    mensaje.innerText = "";
+    crearTablero();
+}
+
+crearTablero();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Crucigrama Cute 🐾</title>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<style>
+body {
+    background: #ffd6eb;
+    font-family: "Comic Sans MS", cursive;
+    text-align: center;
+}
+
+h1 {
+    color: #ff4da6;
+}
+
+#grid {
+    display: grid;
+    grid-template-columns: repeat(10, 45px);
+    gap: 6px;
+    justify-content: center;
+    margin: 20px;
+}
+
+.cell {
+    width: 45px;
+    height: 45px;
+    background: #fff0f7;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.block {
+    background: transparent;
+}
+
+input {
+    width: 100%;
+    height: 100%;
+    border: none;
+    text-align: center;
+    font-size: 20px;
+    background: transparent;
+}
+
+input:focus {
+    outline: none;
+}
+
+.correct {
+    background: #caffbf;
+    border-radius: 10px;
+}
+
+table {
+    margin: auto;
+    background: white;
+    border-radius: 10px;
+    padding: 10px;
+}
+</style>
+</head>
+<body>
+
+<h1>🐾 Crucigrama Cute de Animalitos 💗</h1>
+
+<div id="grid"></div>
+
+<h3>Pistas</h3>
+<table>
+<tr><td>1.</td><td>Me gusta ladrar 🐕</td></tr>
+<tr><td>2.</td><td>Digo miau 🐈</td></tr>
+<tr><td>3.</td><td>Tengo orejas largas 🐰</td></tr>
+<tr><td>4.</td><td>Rey de la selva 🦁</td></tr>
+</table>
+
+<script>
+// SOLO HORIZONTAL (bien ordenado)
+const words = [
+    "PERRO",
+    "GATO",
+    "CONEJO",
+    "LEON"
+];
+
+const rows = words.length;
+const cols = 10;
+
+const grid = document.getElementById("grid");
+let inputs = [];
+
+// crear tablero
+for (let r = 0; r < rows; r++) {
+    for (let c = 0; c < cols; c++) {
+
+        if (c < words[r].length) {
+            const cell = document.createElement("div");
+            cell.className = "cell";
+
+            const input = document.createElement("input");
+            input.maxLength = 1;
+
+            input.dataset.correct = words[r][c];
+
+            input.addEventListener("input", () => {
+                let val = input.value.toUpperCase();
+
+                if (val === input.dataset.correct) {
+                    input.value = val;
+                    input.classList.add("correct");
+                    moveNext();
+                } else {
+                    input.value = "";
+                }
+
+                checkWin();
+            });
+
+            inputs.push(input);
+            cell.appendChild(input);
+            grid.appendChild(cell);
+
+        } else {
+            const block = document.createElement("div");
+            block.className = "cell block";
+            grid.appendChild(block);
+        }
+    }
+}
+
+// avanzar automáticamente
+function moveNext() {
+    for (let i = 0; i < inputs.length; i++) {
+        if (document.activeElement === inputs[i]) {
+            if (inputs[i + 1]) inputs[i + 1].focus();
+            break;
+        }
+    }
+}
+
+// verificar si ganó
+function checkWin() {
+    const done = inputs.every(i => i.classList.contains("correct"));
+
+    if (done) {
+        Swal.fire({
+            title: "🎉 ¡Felicidades! 🐾",
+            text: "Completaste el crucigrama 💗",
+            icon: "success",
+            confirmButtonText: "Yay!"
+        });
+    }
+}
+</script>
+
+</body>
+</html>

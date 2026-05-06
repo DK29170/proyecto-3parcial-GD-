@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Sakura Launcher 💖</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to bottom, #ffe4ec, #ffb6c1);
+  overflow: hidden;
+}
+
+/* 🌸 árbol */
+.tree {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 300px;
+  opacity: 0.9;
+  z-index: 0;
+}
+
+/* 🌸 contenedor apps */
+.app {
+  position: absolute;
+  width: 80px;
+  text-align: center;
+  z-index: 2;
+  text-decoration: none;
+}
+
+.icon {
+  width: 55px;
+  height: 55px;
+  border-radius: 50%;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 5px 15px rgba(255,105,180,0.5);
+  font-size: 24px;
+  transition: transform 0.2s;
+  margin: auto;
+}
+
+.app:hover .icon {
+  transform: scale(1.2);
+}
+
+.name {
+  font-size: 10px;
+  color: white;
+  margin-top: 5px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🌳 Árbol de cerezo -->
+<img src="https://png.pngtree.com/png-clipart/20250103/original/pngtree-cherry-blossom-tree-with-flower-png-image_18708759.png" class="tree" />
+
+<!-- 🌸 Apps con LINKS REALES -->
+
+<a href="crucigrama.html" class="app" style="top:20%; left:30%;">
+  <div class="icon">🧩</div>
+  <div class="name">Crucigrama</div>
+</a>
+
+<a href="cuestionario.html" class="app" style="top:25%; left:60%;">
+  <div class="icon">❓</div>
+  <div class="name">Cuestionario</div>
+</a>
+
+<a href="juegoantiguo.html" class="app" style="top:60%; left:25%;">
+  <div class="icon">🎮</div>
+  <div class="name">Juego</div>
+</a>
+
+<a href="rompecabezas.html" class="app" style="top:65%; left:65%;">
+  <div class="icon">🧠</div>
+  <div class="name">Puzzle</div>
+</a>
+
+<a href="sopadeletras.html" class="app" style="top:40%; left:50%;">
+  <div class="icon">🔤</div>
+  <div class="name">Sopa</div>
+</a>
+
+</body>
+</html>

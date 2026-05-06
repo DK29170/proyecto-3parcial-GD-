@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Encuesta Adopt Me ULTRA</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body{
+    font-family:'Comic Sans MS';
+    background: linear-gradient(#ffc0e6,#ffe6f5);
+    text-align:center;
+}
+
+.container{
+    background:white;
+    width:420px;
+    margin:auto;
+    padding:20px;
+    border-radius:25px;
+    box-shadow:0 0 20px pink;
+}
+
+input,select{
+    width:90%;
+    padding:8px;
+    margin:4px;
+    border-radius:12px;
+    border:1px solid pink;
+}
+
+button{
+    background:#ff99cc;
+    border:none;
+    padding:10px;
+    margin:5px;
+    border-radius:20px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+button:hover{
+    transform: translateY(-6px) scale(1.1);
+}
+
+table{
+    margin:20px auto;
+    width:98%;
+    border-collapse: collapse;
+}
+
+td,th{
+    border:1px solid pink;
+    padding:6px;
+    font-size:12px;
+}
+
+img{width:60px;}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Encuesta Adopt Me</h2>
+
+<input id="nombre" placeholder="Nombre">
+<input id="apellido" placeholder="Apellido">
+
+<select id="pet">
+<option>Unicornio</option>
+<option>Reno Ártico</option>
+<option>Bat Dragón</option>
+<option>Otro</option>
+</select>
+
+<input id="petOtro" placeholder="Otra mascota">
+
+<select id="act">
+<option>Pascua 2026</option>
+<option>Sakura 2025</option>
+<option>Otro</option>
+</select>
+
+<input id="actOtro" placeholder="Otra actualización">
+
+<!-- 20 PREGUNTAS -->
+<input id="p1" placeholder="Color favorito">
+<input id="p2" placeholder="Nivel mascota">
+<input id="p3" placeholder="Edad cuenta">
+<input id="p4" placeholder="Horas de juego">
+<input id="p5" placeholder="Rareza favorita">
+<input id="p6" placeholder="¿Te gusta tradear?">
+<input id="p7" placeholder="Evento favorito">
+<input id="p8" placeholder="¿Juegas con amigos?">
+<input id="p9" placeholder="Zona favorita">
+<input id="p10" placeholder="Dream pet">
+
+<input id="p11" placeholder="Mascota más rara que tienes">
+<input id="p12" placeholder="Tu mejor trade">
+<input id="p13" placeholder="Mascota favorita para volar">
+<input id="p14" placeholder="¿Prefieres volar o montar?">
+<input id="p15" placeholder="Casa favorita">
+<input id="p16" placeholder="Dinero en juego">
+<input id="p17" placeholder="Evento menos favorito">
+<input id="p18" placeholder="¿Te gustan los neones?">
+<input id="p19" placeholder="Tu skin favorito">
+<input id="p20" placeholder="Meta en el juego">
+
+<button onclick="guardar()">Guardar</button>
+<button onclick="exportarPDF()">Guardar PDF</button>
+
+</div>
+
+<table id="tabla">
+<tr>
+<th>Nombre</th>
+<th>Pet</th>
+<th>Act</th>
+<th>Img</th>
+<th>Acciones</th>
+</tr>
+</table>
+
+<script>
+
+function img(pet){
+    if(pet.includes("Unicornio"))
+    return "https://static.wikia.nocookie.net/adoptme/images/6/6f/Unicorn.png";
+
+    if(pet.includes("Reno"))
+    return "https://static.wikia.nocookie.net/adoptme/images/0/0d/Arctic_Reindeer.png";
+
+    if(pet.includes("Bat"))
+    return "https://static.wikia.nocookie.net/adoptme/images/2/2b/Bat_Dragon.png";
+
+    return "";
+}
+
+function guardar(){
+
+    let nombre = document.getElementById("nombre").value+" "+document.getElementById("apellido").value;
+
+    let pet = document.getElementById("pet").value;
+    if(pet==="Otro") pet = document.getElementById("petOtro").value;
+
+    let act = document.getElementById("act").value;
+    if(act==="Otro") act = document.getElementById("actOtro").value;
+
+    let datos = [];
+    for(let i=1;i<=20;i++){
+        datos.push(document.getElementById("p"+i).value);
+    }
+
+    let fila = tabla.insertRow();
+
+    fila.innerHTML = `
+    <td>${nombre}</td>
+    <td>${pet}</td>
+    <td>${act}</td>
+    <td><img src="${img(pet)}"></td>
+    <td>
+    <button onclick="editar(this)">Editar</button>
+    <button onclick="borrar(this)">Borrar</button>
+    </td>
+    `;
+
+    fila.dataset.extra = JSON.stringify(datos);
+}
+
+function borrar(btn){
+    btn.parentNode.parentNode.remove();
+}
+
+function editar(btn){
+    let fila = btn.parentNode.parentNode;
+
+    let datos = JSON.parse(fila.dataset.extra);
+
+    for(let i=1;i<=20;i++){
+        document.getElementById("p"+i).value = datos[i-1];
+    }
+
+    fila.remove();
+}
+
+/* PDF MEJOR FORMATEADO */
+function exportarPDF(){
+
+    const { jsPDF } = window.jspdf;
+    let doc = new jsPDF();
+
+    let filas = document.querySelectorAll("#tabla tr");
+
+    let y = 10;
+
+    filas.forEach((f,i)=>{
+
+        if(i===0) return;
+
+        let nombre = f.cells[0].innerText;
+        let pet = f.cells[1].innerText;
+        let act = f.cells[2].innerText;
+
+        let datos = JSON.parse(f.dataset.extra);
+
+        doc.text("Jugador: "+nombre,10,y); y+=6;
+        doc.text("Pet: "+pet,10,y); y+=6;
+        doc.text("Actualización: "+act,10,y); y+=6;
+
+        datos.forEach((d,index)=>{
+            doc.text("P"+(index+1)+": "+d,10,y);
+            y+=5;
+
+            if(y>280){
+                doc.addPage();
+                y=10;
+            }
+        });
+
+        doc.text("------------------------",10,y);
+        y+=8;
+
+    });
+
+    doc.save("AdoptMe_Encuesta.pdf");
+}
+
+</script>
+
+</body>
+</html>
